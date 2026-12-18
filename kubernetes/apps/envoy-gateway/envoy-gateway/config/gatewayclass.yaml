@@ -8,5 +8,5 @@ spec:
   parametersRef:
     group: gateway.envoyproxy.io
     kind: EnvoyProxy
-    name: envoy-proxy-config
+    name: envoy
     namespace: envoy-gateway
