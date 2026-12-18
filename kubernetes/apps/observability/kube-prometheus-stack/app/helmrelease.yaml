@@ -17,7 +17,7 @@ spec:
         forceConflicts: true
     cleanPrometheusOperatorObjectNames: true
 
-# Alert Manager Config!
+    # Alert Manager Config!
     alertmanager:
       enabled: true
       route:
@@ -43,7 +43,7 @@ spec:
             requests:
               storage: 2Gi
 
-# Kube-system service monitors
+    # Kube-system service monitors
     kubelet:
       enabled: true
       serviceMonitor:
@@ -93,7 +93,7 @@ spec:
     kubeProxy:
       enabled: false
 
-# Prometheus Config
+    # Prometheus Config
     prometheus:
       route:
         main:
@@ -106,11 +106,11 @@ spec:
               sectionName: https
       prometheusSpec:
         additionalScrapeConfigs:
-          - job_name: 'node-exporter'
+          - job_name: "node-exporter"
             static_configs:
-              - targets: ['10.0.40.50:9100']
+              - targets: ["10.0.40.50:9100"]
                 labels:
-                  hostname: 'truenas'
+                  hostname: "truenas"
         secrets:
           - etcd-certs
         externalUrl: "https://prometheus.${DOMAIN_01}"
@@ -129,7 +129,7 @@ spec:
                 requests:
                   storage: 50Gi
 
-# Node Exporter Config
+    # Node Exporter Config
     nodeExporter:
       enabled: true
     prometheus-node-exporter:
@@ -162,7 +162,7 @@ spec:
               sourceLabels: ["__meta_kubernetes_pod_node_name"]
               targetLabel: hostname
 
-# Grafana config
+    # Grafana config
     grafana:
       enabled: true
       route:
@@ -194,7 +194,8 @@ spec:
           api_url: "https://id.${DOMAIN_01}/api/oidc/userinfo"
           use_pkce: true
           use_refresh_token: true
-          role_attribute_path: "contains(groups[*], 'Admin') && 'Admin' || 'Viewer'"
+          allow_assign_grafana_admin: true
+          role_attribute_path: "contains(groups[*], 'Admin') && 'GrafanaAdmin' || 'Viewer'"
       initChownData:
         enabled: false
       persistence:
