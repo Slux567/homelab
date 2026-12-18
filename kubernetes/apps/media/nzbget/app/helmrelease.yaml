@@ -51,7 +51,10 @@ spec:
                 cpu: 25m
                 memory: 256Mi
               limits:
-                memory: 2Gi
+                # High limit on purpose: downloads to NFS fill page cache; a tight
+                # limit causes reclaim stalls -> node memory PSI -> Talos OOM
+                # controller kills kube-apiserver. Request (reservation) stays low.
+                memory: 8Gi
         pod:
           securityContext:
             runAsNonRoot: true
