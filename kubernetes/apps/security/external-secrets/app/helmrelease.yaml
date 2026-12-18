@@ -11,12 +11,30 @@ spec:
   values:
     replicaCount: 2
     leaderElect: true
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        memory: 256Mi
     serviceMonitor:
       enabled: true
     certController:
+      resources:
+        requests:
+          cpu: 10m
+          memory: 96Mi
+        limits:
+          memory: 256Mi
       serviceMonitor:
         enabled: true
     webhook:
       replicaCount: 2
+      resources:
+        requests:
+          cpu: 10m
+          memory: 48Mi
+        limits:
+          memory: 128Mi
       serviceMonitor:
         enabled: true

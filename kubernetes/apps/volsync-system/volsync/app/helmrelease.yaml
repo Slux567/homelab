@@ -14,3 +14,11 @@ spec:
         kind: HelmRepository
         name: volsync
         namespace: volsync-system
+  values:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 192Mi
+      limits:
+        cpu: null # drop chart-default CPU limit
+        memory: 512Mi

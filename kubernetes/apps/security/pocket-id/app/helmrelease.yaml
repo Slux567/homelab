@@ -44,10 +44,10 @@ spec:
 
             resources:
               requests:
-                memory: 250M
                 cpu: 10m
+                memory: 128Mi
               limits:
-                memory: 400M
+                memory: 384Mi
 
     service:
       app:

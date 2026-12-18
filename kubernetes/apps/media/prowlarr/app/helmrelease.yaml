@@ -60,8 +60,9 @@ spec:
             resources:
               requests:
                 cpu: 10m
+                memory: 192Mi
               limits:
-                memory: 1Gi
+                memory: 512Mi
         pod:
           securityContext:
             runAsNonRoot: true

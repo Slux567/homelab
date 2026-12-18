@@ -58,7 +58,7 @@ spec:
             main:
               resources:
                 requests:
-                  cpu: 10m
+                  cpu: 25m
                   memory: 32Mi
                 limits:
                   memory: 256Mi
@@ -72,7 +72,7 @@ spec:
               resources:
                 requests:
                   cpu: 50m
-                  memory: 512Mi
+                  memory: 1Gi
                 limits:
                   memory: 4Gi
       service:

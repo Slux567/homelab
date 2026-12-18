@@ -31,10 +31,10 @@ spec:
                   periodSeconds: 5
             resources:
               requests:
-                cpu: 100m
-                memory: 500Mi
+                cpu: 10m
+                memory: 192Mi
               limits:
-                memory: 4Gi
+                memory: 2Gi
     service:
       app:
         ports:

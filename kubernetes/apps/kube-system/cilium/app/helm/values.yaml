@@ -60,11 +60,19 @@ operator:
       enabled: true
   replicas: 1
   rollOutPods: true
+  resources:
+    requests:
+      cpu: 15m
+      memory: 192Mi
 prometheus:
   enabled: true
   serviceMonitor:
     enabled: true
     trustCRDsExist: true
+resources:
+  requests:
+    cpu: 150m
+    memory: 768Mi
 rollOutCiliumPods: true
 routingMode: native
 securityContext:

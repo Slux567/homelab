@@ -17,6 +17,14 @@ spec:
         forceConflicts: true
     cleanPrometheusOperatorObjectNames: true
 
+    prometheusOperator:
+      resources:
+        requests:
+          cpu: 10m
+          memory: 64Mi
+        limits:
+          memory: 256Mi
+
     # Alert Manager Config!
     alertmanager:
       enabled: true
@@ -30,6 +38,12 @@ spec:
               namespace: envoy-gateway
               sectionName: https
       alertmanagerSpec:
+        resources:
+          requests:
+            cpu: 10m
+            memory: 64Mi
+          limits:
+            memory: 256Mi
         alertmanagerConfiguration:
           name: alertmanager-config
           global:
@@ -119,6 +133,7 @@ spec:
         resources:
           requests:
             cpu: 100m
+            memory: 1536Mi
           limits:
             memory: 3Gi
         storageSpec:
@@ -134,6 +149,12 @@ spec:
       enabled: true
     prometheus-node-exporter:
       fullnameOverride: node-exporter
+      resources:
+        requests:
+          cpu: 10m
+          memory: 32Mi
+        limits:
+          memory: 128Mi
       prometheus:
         monitor:
           enabled: true
@@ -147,6 +168,12 @@ spec:
       enabled: true
     kube-state-metrics:
       fullnameOverride: kube-state-metrics
+      resources:
+        requests:
+          cpu: 10m
+          memory: 128Mi
+        limits:
+          memory: 256Mi
       metricLabelsAllowlist:
         - pods=[*]
         - nodes=[*]
@@ -198,6 +225,19 @@ spec:
           role_attribute_path: "contains(groups[*], 'Admin') && 'GrafanaAdmin' || 'Viewer'"
       initChownData:
         enabled: false
+      resources:
+        requests:
+          cpu: 50m
+          memory: 512Mi
+        limits:
+          memory: 1536Mi
+      sidecar:
+        resources:
+          requests:
+            cpu: 25m
+            memory: 96Mi
+          limits:
+            memory: 256Mi
       persistence:
         enabled: true
         existingClaim: grafana-data-pvc

@@ -16,8 +16,8 @@ spec:
     resources:
       requests:
         cpu: 50m
-        memory: 128Mi
+        memory: 192Mi
       limits:
-        memory: 256Mi
+        memory: 512Mi
     serviceMonitor:
       enabled: true

@@ -34,6 +34,12 @@ spec:
       - --gateway-name=external
       - --gateway-namespace=envoy-gateway
     policy: sync
+    resources:
+      requests:
+        cpu: 10m
+        memory: 48Mi
+      limits:
+        memory: 256Mi
     sources: ["crd", "gateway-httproute"]
     txtPrefix: k8s.
     txtOwnerId: default
