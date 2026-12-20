@@ -7,17 +7,13 @@ spec:
   endpointSelector: {}
   ingress:
     - fromEntities:
-      - kube-apiserver
-      - host
+        - kube-apiserver
+        - host
     - fromEndpoints:
         - {}
     - fromEndpoints:
         - matchLabels:
             io.kubernetes.pod.namespace: observability
-    - fromEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: homepage
-            io.kubernetes.pod.namespace: selfhosted
     - fromEndpoints:
         - matchLabels:
             gateway.networking.k8s.io/gateway-name: internal
