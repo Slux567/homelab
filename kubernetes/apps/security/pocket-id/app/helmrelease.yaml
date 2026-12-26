@@ -17,7 +17,7 @@ spec:
               # https://github.com/pocket-id/pocket-id/issues/1598
               # renovate: allowedVersions=<2.10.0
               repository: ghcr.io/pocket-id/pocket-id
-              tag: v3.2.0
+              tag: v3.4.0
 
             env:
               DB_CONNECTION_STRING: /app/data
